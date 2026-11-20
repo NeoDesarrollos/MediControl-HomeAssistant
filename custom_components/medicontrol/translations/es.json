@@ -1,0 +1,7 @@
+{
+  "config": {
+    "abort": {
+      "no_necesaria": "Esta integración ya no hace falta. MediControl se conecta solo mediante MQTT; consulta la guía en GitHub."
+    }
+  }
+}

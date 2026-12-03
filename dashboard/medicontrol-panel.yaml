@@ -287,7 +287,7 @@ sections:
          const d = Math.floor(up/86400), hh = Math.floor(up%86400/3600), mm = Math.floor(up%3600/60);
          const upt = d ? d + ' d ' + hh + ' h' : (hh ? hh + ' h ' + mm + ' min' : mm + ' min');
          const fila = (k, v) => '<div class="row li"><span class="mut">'+k+'</span><span>'+v+'</span></div>';
-         return '<div class="row"><div class="eb">Equipo</div><span class="fw">v' + (g('firmware') || '?') + '</span></div>'
+         return '<div class="row"><div class="eb">Equipo</div><span class="fw">Firmware ' + (g('firmware') || '?') + '</span></div>'
           + '<div class="wifi"><div class="bars">'+bars+'</div><div><div class="t">'+(g('wifi') || '—')+'</div><div class="s">'+rssi+' dBm · '+(g('ip') || '')+'</div></div></div>'
           + fila('Encendido', upt) + fila('Memoria libre', (g('memoria') || '?') + ' KB');
         ]]]
@@ -311,7 +311,7 @@ sections:
         - align-self: stretch
         - justify-self: stretch
         - text-align: left
-    extra_styles: .eb{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8}.mut{color:#94a3b8}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.fw{font-size:11px;font-weight:800;color:#5eead4;background:rgba(45,212,191,.12);padding:3px 9px;border-radius:999px}.wifi{display:flex;align-items:center;gap:14px;margin:14px 0 6px}.bars{display:flex;align-items:flex-end;gap:3px;height:20px}.bars i{width:5px;border-radius:2px;background:rgba(148,163,184,.22)}.bars i.on{background:#38bdf8}.t{font-size:15px;font-weight:800;color:#f1f5f9}.s{font-size:12px;color:#94a3b8;margin-top:2px}.li{font-size:12px;color:#e2e8f0;padding:9px 0;border-top:1px solid rgba(148,163,184,.10)}
+    extra_styles: .eb{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8}.mut{color:#94a3b8}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.fw{font-size:15px;font-weight:800;color:#5eead4;background:rgba(45,212,191,.14);padding:5px 12px;white-space:nowrap;border-radius:999px}.wifi{display:flex;align-items:center;gap:14px;margin:14px 0 6px}.bars{display:flex;align-items:flex-end;gap:3px;height:20px}.bars i{width:5px;border-radius:2px;background:rgba(148,163,184,.22)}.bars i.on{background:#38bdf8}.t{font-size:15px;font-weight:800;color:#f1f5f9}.s{font-size:12px;color:#94a3b8;margin-top:2px}.li{font-size:12px;color:#e2e8f0;padding:9px 0;border-top:1px solid rgba(148,163,184,.10)}
     tap_action:
       action: none
   - type: grid

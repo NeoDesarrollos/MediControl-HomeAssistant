@@ -238,7 +238,10 @@ sections:
          const fw = states['sensor.TU_EQUIPO_firmware']?.state || '?';
          const al = [];
          if (n > 0) al.push(['r', 'mdi:pill-off', n + (n === 1 ? ' toma sin dispensar' : ' tomas sin dispensar'), 'Revisa la pantalla del pastillero']);
-         if (up && up !== 'Sin actualizaciones') al.push(['a', 'mdi:download', up, 'Firmware actual ' + fw]);
+         if (up && up !== 'Sin actualizaciones') {
+           const at = states['sensor.TU_EQUIPO_actualizacion']?.attributes || {};
+           al.push(['a', 'mdi:download', at.version ? 'Nueva versión ' + at.version : up, 'Tienes la ' + fw + (at.notas ? ' · ' + at.notas : '')]);
+         }
          if (!al.length) return '<div class="eb">Avisos</div><div class="ok"><span class="okd"></span><div><div class="t">Todo en orden</div><div class="s">Sin tomas saltadas · firmware ' + fw + ' al día</div></div></div>';
          return '<div class="eb">Avisos</div>' + al.map(x => '<div class="al '+x[0]+'"><ha-icon icon="'+x[1]+'"></ha-icon><div><div class="t">'+x[2]+'</div><div class="s">'+x[3]+'</div></div></div>').join('');
         ]]]
